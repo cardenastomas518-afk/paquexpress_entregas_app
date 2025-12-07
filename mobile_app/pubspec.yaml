@@ -1,0 +1,26 @@
+name: paquexpress_osm_app
+description: App de entregas Paquexpress con OSM y MySQL
+
+publish_to: "none"
+
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  http: ^1.2.0
+  shared_preferences: ^2.2.0
+  image_picker: ^0.8.9
+  geolocator: ^9.0.2
+  flutter_map: ^5.0.0
+  latlong2: ^0.9.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
+
+flutter:
+  uses-material-design: true

@@ -1,0 +1,6 @@
+fastapi
+uvicorn
+python-multipart
+bcrypt
+python-jose[cryptography]
+mysql-connector-python
