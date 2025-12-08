@@ -1,41 +1,50 @@
-CREATE DATABASE IF NOT EXISTS paquexpress_db CHARACTER SET utf8mb4 COLLATE utf8mb4_spanish_ci;
+-- Crear la base de datos con configuración UTF-8
+CREATE DATABASE IF NOT EXISTS paquexpress_db 
+CHARACTER SET utf8mb4 
+COLLATE utf8mb4_unicode_ci;
+
 USE paquexpress_db;
 
-CREATE TABLE IF NOT EXISTS usuarios (
+-- Tabla de usuarios
+CREATE TABLE IF NOT EXISTS users (
     id INT AUTO_INCREMENT PRIMARY KEY,
-    nombre_usuario VARCHAR(100) NOT NULL UNIQUE,
-    nombre_completo VARCHAR(150),
-    contrasena_hash VARCHAR(255) NOT NULL
+    username VARCHAR(100) NOT NULL UNIQUE,
+    full_name VARCHAR(150),
+    password_hash VARCHAR(255) NOT NULL
 );
 
-CREATE TABLE IF NOT EXISTS paquetes (
+-- Tabla de paquetes
+CREATE TABLE IF NOT EXISTS packages (
     id INT AUTO_INCREMENT PRIMARY KEY,
-    codigo VARCHAR(50) NOT NULL,
-    direccion VARCHAR(255) NOT NULL,
-    destinatario VARCHAR(150) NOT NULL,
-    latitud DECIMAL(10,7) NOT NULL,
-    longitud DECIMAL(10,7) NOT NULL,
-    agente_id INT NOT NULL,
-    FOREIGN KEY (agente_id) REFERENCES usuarios(id)
+    code VARCHAR(50) NOT NULL,
+    address VARCHAR(255) NOT NULL,
+    recipient VARCHAR(150) NOT NULL,
+    lat DECIMAL(10,7) NOT NULL,
+    lng DECIMAL(10,7) NOT NULL,
+    agent_id INT NOT NULL,
+    FOREIGN KEY (agent_id) REFERENCES users(id)
 );
 
-CREATE TABLE IF NOT EXISTS entregas (
+-- Tabla de entregas
+CREATE TABLE IF NOT EXISTS deliveries (
     id INT AUTO_INCREMENT PRIMARY KEY,
-    paquete_id INT NOT NULL,
-    agente_id INT NOT NULL,
-    ruta_foto VARCHAR(255),
-    latitud DECIMAL(10,7),
-    longitud DECIMAL(10,7),
-    entregado_en TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    FOREIGN KEY (paquete_id) REFERENCES paquetes(id),
-    FOREIGN KEY (agente_id) REFERENCES usuarios(id)
+    package_id INT NOT NULL,
+    agent_id INT NOT NULL,
+    photo_path VARCHAR(255),
+    latitude DECIMAL(10,7),
+    longitude DECIMAL(10,7),
+    delivered_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (package_id) REFERENCES packages(id),
+    FOREIGN KEY (agent_id) REFERENCES users(id)
 );
 
-INSERT INTO usuarios (nombre_usuario, nombre_completo, contrasena_hash)
-VALUES ('tomas', 'Tomás Cárdenas', '$2b$12$8O38yDqynY7VO74G0wbYueCxhMxE2fPpTVb4TYKRiO0nyBnDphNYe')
-ON DUPLICATE KEY UPDATE nombre_completo = VALUES(nombre_completo);
+-- Insertar usuario inicial (user: tomas / pass: 1234)
+INSERT INTO users (username, full_name, password_hash)
+VALUES ('tomas', 'Tomas Cardenas', '$2b$12$8O38yDqynY7VO74G0wbYueCxhMxE2fPpTVb4TYKRiO0nyBnDphNYe')
+ON DUPLICATE KEY UPDATE full_name = VALUES(full_name);
 
-INSERT INTO paquetes (codigo, direccion, destinatario, latitud, longitud, agente_id) VALUES
+-- Insertar paquetes iniciales
+INSERT INTO packages (code, address, recipient, lat, lng, agent_id) VALUES
 ('PKG-001', 'Av. Universidad 123, Querétaro, Qro.', 'Juan Pérez', 20.5887930, -100.3898880, 1),
 ('PKG-002', 'Blvd. Bernardo Quintana 456, Querétaro, Qro.', 'María López', 20.6089000, -100.3950000, 1),
 ('PKG-003', 'Centro Histórico, Querétaro, Qro.', 'Carlos Ruiz', 20.5931000, -100.3925000, 1);
